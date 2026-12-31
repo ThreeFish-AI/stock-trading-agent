@@ -1,6 +1,6 @@
 # 12 · 主 Agent 编排规约（orchestration）
 
-> 沿方案 [§17](../research/main-agent-proposal.md) 落位（编号沿原约续排）：本文件随首个实施功能 PR 建立（0.0.3），回吸骨架现行为并登记实施裁定；此后演进只发生在本目录，方案原文保持审批时点快照。vibe-stock 仓不建同名文件、其 SKILL 判表不同步（产品编排不入诊股 Skill 判表）。机制引用（T0/T1/T2 事件梯、建议卡契约、锁纪律）事实源在 [vibe-stock](https://github.com/ThreeFish-AI/vibe-stock)，本文只留指针与产品侧裁定。
+> 沿方案 [§17](../research/main-agent-proposal.md) 落位（编号沿原约续排）：本文件随首个实施功能 PR 建立（0.0.3），回吸骨架现行为并登记实施裁定；此后演进只发生在本目录，方案原文保持审批时点快照。vibe-stock 不建同名文件、其 SKILL 判表不同步（产品编排不入诊股 Skill 判表）。机制引用（T0/T1/T2 事件梯、建议卡契约、锁纪律）事实源在 [vibe-stock](https://github.com/ThreeFish-AI/maxwell/tree/main/skills/arsenal/vibe-stock)，本文只留指针与产品侧裁定。
 
 ## ① 定位与边界
 
@@ -40,7 +40,7 @@
 - **③CC 会话**：每任务一次性 `claude -p` 短会话 fresh context；`--session-id` 按日期+标的+kind 派生 UUIDv5。订阅形态 budget 取 `max(模板, sentinel=1000)`（D2①高位哨兵满足 NR-4 在场性，数值闸在 budget.gate）。
 - **④断言器**（NR-3 落盘前置门）：三段完成判据=退出码+result 信封+result 行存在；success 而 structured_output 缺失视为失败；意见类 signal 五词枚举；全部 kind 免责段必带；schema 在场则 draft-07 本地复验；敏感字段词族子串扫描。违例→task=failed+`assert_refuse` 决策+不归档转录。
 - **⑤落盘**：原子写 agent/（os.replace+fsync）；decision log sha256 hash 链追加（`agent:` 前缀，18:05 postmortem 槽消费契约）；转录归档在断言器放行后（NR-3 次序）。
-- **⑥后验反馈环**：本仓只写不消费（decision log 供外仓 postmortem 拾取）；独立画像记分已由 vibe-stock [scripts/agent_postmortem.py](https://github.com/ThreeFish-AI/vibe-stock/blob/main/scripts/agent_postmortem.py)（0.0.30，`agent:` 前缀独立台账 ledger.agent.json）落地（0.0.25 回写指针）。
+- **⑥后验反馈环**：本仓只写不消费（decision log 供外仓 postmortem 拾取）；独立画像记分已由 vibe-stock [scripts/agent_postmortem.py](https://github.com/ThreeFish-AI/maxwell/blob/main/skills/arsenal/vibe-stock/scripts/agent_postmortem.py)（0.0.30，`agent:` 前缀独立台账 ledger.agent.json）落地（0.0.25 回写指针）。
 
 ### 运行时裁定（0.0.3 登记）
 
@@ -170,7 +170,7 @@
 
 ## ⑮ 悬空项登记表（0.0.16 建；消灭「既未落地也未登记」态）
 
-> 规约句三属性：适用条件 / 做法 / 坑位。三态分类：**顺延**（本仓排期）/ **待裁定**（登记触发条件）/ **机制侧阻塞**（vibe-stock 仓为机制 SSOT，本仓不可独立推进）。本表为唯一悬空项索引，后续 PR 落地或裁撤即更新本表。
+> 规约句三属性：适用条件 / 做法 / 坑位。三态分类：**顺延**（本仓排期）/ **待裁定**（登记触发条件）/ **机制侧阻塞**（vibe-stock 为机制 SSOT，本仓不可独立推进）。本表为唯一悬空项索引，后续 PR 落地或裁撤即更新本表。
 
 | 项 | 态 | 说明与触发条件 |
 | :--- | :--- | :--- |
@@ -194,7 +194,7 @@
 
 ## ⑯ 状态归档与巡检裁定（0.0.24 落地；决策链写拓扑见 §④ 0.0.15，两线同源以彼为准）
 
-- **六桶归档 `archive-state [--apply]`（G1，[存储选型决策记录](../research/storage-db-decision.md) §5/§6）**：归档非删除，档案 `agent/archive/<桶>-YYYYMM.jsonl`（queue 终态 30 天/500 条、sessions 90 天、audit 90 天 gzip、runs/ 14 天 tgz、budget daily 180 天、decisions 月度切分）；默认 dry-run，--apply 才落盘且要求 daemon 空闲（daemon.lock 守卫）。坑位三条：①decisions 月度切分带 **14 天尾随保底窗**——外仓 [agent_postmortem.py](https://github.com/ThreeFish-AI/vibe-stock/blob/main/scripts/agent_postmortem.py) 硬编码单文件+键控 last-wins+T+5 回看，纯月前缀比较月初跨界会裁掉回看窗内的上一月行；②不可解析行随归档迁出（留 keep 会让热链重建在 apply 中途崩溃）；③档案追加按月聚合单次批量写（逐行 append 的中断-重跑窗口随行数放大，重跑档案双份）。热文件重建链用 `plan_repair`（保 payload 重排序号重算 hash）+ `state_archived` 留痕。
+- **六桶归档 `archive-state [--apply]`（G1，[存储选型决策记录](../research/storage-db-decision.md) §5/§6）**：归档非删除，档案 `agent/archive/<桶>-YYYYMM.jsonl`（queue 终态 30 天/500 条、sessions 90 天、audit 90 天 gzip、runs/ 14 天 tgz、budget daily 180 天、decisions 月度切分）；默认 dry-run，--apply 才落盘且要求 daemon 空闲（daemon.lock 守卫）。坑位三条：①decisions 月度切分带 **14 天尾随保底窗**——外仓 [agent_postmortem.py](https://github.com/ThreeFish-AI/maxwell/blob/main/skills/arsenal/vibe-stock/scripts/agent_postmortem.py) 硬编码单文件+键控 last-wins+T+5 回看，纯月前缀比较月初跨界会裁掉回看窗内的上一月行；②不可解析行随归档迁出（留 keep 会让热链重建在 apply 中途崩溃）；③档案追加按月聚合单次批量写（逐行 append 的中断-重跑窗口随行数放大，重跑档案双份）。热文件重建链用 `plan_repair`（保 payload 重排序号重算 hash）+ `state_archived` 留痕。
 - **巡检 `ops/state_probe.py`（G2）**：stdlib 只读巡检——三源分列体量（reports md / reports _scans / monitor ticks / audit）+ 台账行数 + 触发判据 T1/T3 状态（阈值与决策记录 §4 同源，判据只收严）；`--json` 机读形态。适用条件：存储选型触发判据的唯一自动采集口（T2/T4/T5 需端到端计时/实测报告/检索端点计数，另途采集）。
 - **写序收敛（W5）**：任务终态落账序固定为 budget→decisions→sessions→**queue 最后**（`_persist_all` sessions 先落、queue 终态最后落）——状态机权威崩残由启动期 `recover_orphans` 兜底自愈，脏态窗口从「永久残留」收敛为「毫秒级+下次启动自愈」；paper 确认流 `confirmed` 残留启动期 `purge_confirmed_orphans` 清出+`paper_orphan_purged` 逐笔留痕（Operation 无 request_id 锚不重放落账，人工补账）。
 - **DirWatcher skip 谓词（R5'）**：roots 收敛单根（原 4 根互相包含白扫 3 遍）+ skip 谓词出 `monitor/ticks` 子树——快照扫描 O(总文件数) 与外仓最大增长源解耦；坑位：watchfiles 变更集仍会唤醒 poll_once（skip 只出扫描面，被跳过子树变更经快照 diff 自然无事件）。

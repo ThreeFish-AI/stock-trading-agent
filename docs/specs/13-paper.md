@@ -1,6 +1,6 @@
 # 13 · paper 引擎规约（paper）
 
-> 沿方案 [§12](../research/main-agent-proposal.md)（母体拆分，红线句随拆分原样携带）与 [§17](../research/main-agent-proposal.md) 落位：本文件随 paper 全量 PR（0.0.6）建立并回吸现行为；此后演进只发生在本目录。批状态机/两把尺/三批窗口的机制口径 SSOT 在 [vibe-stock references/06/07](https://github.com/ThreeFish-AI/vibe-stock/tree/main/references)，本文只留指针与本仓实施裁定。
+> 沿方案 [§12](../research/main-agent-proposal.md)（母体拆分，红线句随拆分原样携带）与 [§17](../research/main-agent-proposal.md) 落位：本文件随 paper 全量 PR（0.0.6）建立并回吸现行为；此后演进只发生在本目录。批状态机/两把尺/三批窗口的机制口径 SSOT 在 [vibe-stock references/06/07](https://github.com/ThreeFish-AI/maxwell/tree/main/skills/arsenal/vibe-stock/references)，本文只留指针与本仓实施裁定。
 
 ## ① 定位与边界
 
