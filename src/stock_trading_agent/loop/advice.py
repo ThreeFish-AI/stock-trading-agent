@@ -35,7 +35,7 @@ ADVICE_ACTIONS: tuple[str, ...] = (
 )
 
 # 走势参考三声明（产品侧等义短句；口径 SSOT 在 vibe-stock references/09，此处只留语义与指针）
-TREND_SOURCE_URL = "https://github.com/ThreeFish-AI/vibe-stock/blob/main/references/09-outlook.md"
+TREND_SOURCE_URL = "https://github.com/ThreeFish-AI/maxwell/blob/main/skills/arsenal/vibe-stock/references/09-outlook.md"
 ZERO_WEIGHT_NOTE = "零权重参考：不进裁决聚合、不构成信号、不进后验记分。"
 BAND_NOTE = "预测带≠后验判定带：本带只描述价格分布量级。"
 BETA_NOTE = "预测带未剔除大盘 beta（个股口径）。"

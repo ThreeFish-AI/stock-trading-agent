@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/badge/License-MIT-blue) ![Platform](https://img.shields.io/badge/platform-macOS-lightgrey)
 
-在 [vibe-stock](https://github.com/ThreeFish-AI/vibe-stock) 确定性诊股底座之上，以本机 Claude Code（headless CLI 子进程通道）为唯一 LLM 大脑的单用户主 Agent：**诊股 · 盯盘 · 操作策略 · 模拟盘** 四能力域编排。它是编排者与会话大脑，不是新的信号源（五段流水线 LLM 唯一必经段零改动）。
+在 [vibe-stock](https://github.com/ThreeFish-AI/maxwell/tree/main/skills/arsenal/vibe-stock) 确定性诊股底座之上，以本机 Claude Code（headless CLI 子进程通道）为唯一 LLM 大脑的单用户主 Agent：**诊股 · 盯盘 · 操作策略 · 模拟盘** 四能力域编排。它是编排者与会话大脑，不是新的信号源（五段流水线 LLM 唯一必经段零改动）。
 
 ![主 Agent 双层架构总览](docs/diagrams/main-agent/main-architecture/main-architecture.svg)
 
@@ -12,10 +12,10 @@
 
 | 事实源 | 仓库 | 内容 |
 | :--- | :--- | :--- |
-| 机制 SSOT | [ThreeFish-AI/vibe-stock](https://github.com/ThreeFish-AI/vibe-stock) | 诊股 Skill 路由壳（SKILL.md）、references/01–11 规约、策略库、scripts 六件、批量与盯盘参考实现 |
+| 机制 SSOT | [ThreeFish-AI/maxwell 的 `skills/arsenal/vibe-stock/`](https://github.com/ThreeFish-AI/maxwell/tree/main/skills/arsenal/vibe-stock) | 诊股 Skill 路由壳（SKILL.md）、references/01–11 规约、策略库、scripts 六件、批量与盯盘参考实现 |
 | 产品实施 SSOT | 本仓 | 调研报告、产品与技术方案、架构图、原型、CCClient / Loop / 断言器 / paper 引擎 / 面板 / 预算闸的实施规约与代码、NR-1~NR-5 产品红线 |
 
-本产品通过安装 vibe-stock Skill（`~/.claude/skills/vibe-stock` 软链指向其 clone）以 `/vibe-stock <code>` 形态拉起诊股流水线；对 vibe-stock 机制的引用一律走其仓绝对链接，不在本仓转述其规约句（不造第二事实源）。
+本产品通过安装 vibe-stock Skill（`~/.claude/skills/vibe-stock` 软链指向它的目录，怎么装见[它的 README](https://github.com/ThreeFish-AI/maxwell/blob/main/skills/arsenal/vibe-stock/README.md)）以 `/vibe-stock <code>` 形态拉起诊股流水线；对 vibe-stock 机制的引用一律走绝对链接，不在本仓转述其规约句（不造第二事实源）。
 
 ## 核心文档
 

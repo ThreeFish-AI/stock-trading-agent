@@ -1,6 +1,6 @@
 # Knowledge Map（知识索引）
 
-> stock-trading-agent 文档统一入口；文档目录变更时同步更新本文件。目录职责速查见 [AGENTS.md](../../AGENTS.md)。机制文档（诊股 Skill 规约等）事实源在 [vibe-stock](https://github.com/ThreeFish-AI/vibe-stock)，本表只留指针不转述。
+> stock-trading-agent 文档统一入口；文档目录变更时同步更新本文件。目录职责速查见 [AGENTS.md](../../AGENTS.md)。机制文档（诊股 Skill 规约等）事实源在 [vibe-stock](https://github.com/ThreeFish-AI/maxwell/tree/main/skills/arsenal/vibe-stock)，本表只留指针不转述。
 
 | 文档 | 主旨 | 受众 |
 | :--- | :--- | :--- |
@@ -19,5 +19,5 @@
 | [docs/ops/tauri-gate-review.md](../ops/tauri-gate-review.md) | Tauri 桌面壳门口评审记录（结论：不做） | 贡献者 |
 | [docs/ops/bg-session-eval.md](../ops/bg-session-eval.md) | --bg 会话族评估（结论：不引入） | 贡献者 |
 | [docs/ops/d6-sdk-comparison.md](../ops/d6-sdk-comparison.md) | Agent SDK 对照实验记录（2026-11-08 已真跑：CLI p50 5.94s vs SDK 21.18s） | 贡献者 |
-| [vibe-stock（外仓）](https://github.com/ThreeFish-AI/vibe-stock) | 机制 SSOT：诊股 Skill（SKILL.md + references/01–11 + strategies/ + scripts/ + batch/），本产品经 `~/.claude/skills/vibe-stock` 软链使用 | 贡献者 / Agent |
+| [vibe-stock（外仓）](https://github.com/ThreeFish-AI/maxwell/tree/main/skills/arsenal/vibe-stock) | 机制 SSOT：诊股 Skill（SKILL.md + references/01–11 + strategies/ + scripts/ + batch/），本产品经 `~/.claude/skills/vibe-stock` 软链使用 | 贡献者 / Agent |
 | [issue.md](issue.md) | Issue 处理档案（头部索引 + 详情锚点） | 贡献者 / Agent |

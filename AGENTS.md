@@ -1,6 +1,6 @@
 # AGENTS.md · stock-trading-agent 协作规约
 
-本仓是 **Stock Trading Agent 产品的实施单一事实源（SSOT）**：调研与方案文档在 `docs/research/`，架构图在 `docs/diagrams/`，原型在 `docs/prototypes/`，实施规约落位在 `docs/specs/`，代码在 `src/stock_trading_agent/`。**机制 SSOT 在 [ThreeFish-AI/vibe-stock](https://github.com/ThreeFish-AI/vibe-stock)**（诊股 Skill 路由壳 SKILL.md + references/01–11 + strategies/ + scripts/ + batch/）：本仓对 vibe-stock 机制的引用一律走其仓绝对链接（`github.com/ThreeFish-AI/vibe-stock/blob/main/…`），严禁在本仓文档/代码注释中转述复制其规约句（不造第二事实源）；vibe-stock 机制变更影响本仓时，同步指针即可。本产品经 `~/.claude/skills/vibe-stock` 软链使用其 Skill（`/vibe-stock <code>` 形态拉起五段流水线）。
+本仓是 **Stock Trading Agent 产品的实施单一事实源（SSOT）**：调研与方案文档在 `docs/research/`，架构图在 `docs/diagrams/`，原型在 `docs/prototypes/`，实施规约落位在 `docs/specs/`，代码在 `src/stock_trading_agent/`。**机制 SSOT 在 [ThreeFish-AI/maxwell 的 `skills/arsenal/vibe-stock/`](https://github.com/ThreeFish-AI/maxwell/tree/main/skills/arsenal/vibe-stock)**（诊股 Skill 路由壳 SKILL.md + references/01–11 + strategies/ + scripts/ + batch/）：本仓对 vibe-stock 机制的引用一律走绝对链接（`github.com/ThreeFish-AI/maxwell/blob/main/skills/arsenal/vibe-stock/…`），严禁在本仓文档/代码注释中转述复制其规约句（不造第二事实源）；vibe-stock 机制变更影响本仓时，同步指针即可。本产品经 `~/.claude/skills/vibe-stock` 软链使用其 Skill（`/vibe-stock <code>` 形态拉起五段流水线）。
 
 ## 协作原则
 
@@ -15,7 +15,7 @@
 
 ## 红线（无条件全局规则：金融用途安全边界）
 
-继承 vibe-stock 四条无条件全局规则（事实源见 [vibe-stock AGENTS.md](https://github.com/ThreeFish-AI/vibe-stock/blob/main/AGENTS.md)）：不下单 / 敏感信息零落盘 / RiskGuard 只降不升 / 门禁只收严。**产品新增红线族（NR，本仓为事实源，判据只收严）**：
+继承 vibe-stock 四条无条件全局规则（事实源见 [vibe-stock CONTRIBUTING.md](https://github.com/ThreeFish-AI/maxwell/blob/main/skills/arsenal/vibe-stock/CONTRIBUTING.md)）：不下单 / 敏感信息零落盘 / RiskGuard 只降不升 / 门禁只收严。**产品新增红线族（NR，本仓为事实源，判据只收严）**：
 
 1. **NR-1 建议卡必经原命令重裁决**：T2 建议卡必经 vibe-stock `adjudicate` 原命令重裁决（重放过门意见 + 机械覆写 risk、LLM 只补 rationale），违例拒出卡、降级纯事实通报。
 2. **NR-2 模拟盘永不接真实下单接口**：含券商 API 直连与委托报文任何形态；模拟与实盘物理隔离。仓内不得出现任何下单接口符号（`tests/integration/test_redline_scan.py` 为机器门）。
